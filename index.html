@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ipo.Astrology</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='gz' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23141a33'/%3E%3Cstop offset='1' stop-color='%23070a16'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url%28%23gz%29'/%3E%3Crect x='6' y='20.5' width='4.6' height='5.50' rx='1.5' fill='%235aa9ff'/%3E%3Crect x='13.2' y='16' width='4.6' height='10.00' rx='1.5' fill='%239a7bff'/%3E%3Crect x='20.4' y='14.4' width='4.6' height='11.60' rx='1.5' fill='%23ff7ab8'/%3E%3Cpath d='M22.70 2.90L23.76 6.84L27.70 7.90L23.76 8.96L22.70 12.90L21.64 8.96L17.70 7.90L21.64 6.84Z' fill='%23ffd36b' stroke='%23ffd36b' stroke-width='.9' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--fon:#f9fcff;--blok:#fff;--ton:#eff6fd;--liniya:#e0eaf4;--chernila:#13263b;--tiho:#566b82;--sin:#1763d6;--plus:#137a43;--plus-fon:#d6f2e2;--minus:#b8322b;--minus-fon:#fbe1df}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--fon);color:var(--chernila);font:400 15px/1.5 "Golos Text","Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--sin);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--sin);outline-offset:2px;border-radius:6px}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}
+h2{font-size:17px;font-weight:600;line-height:1.3}
+.ryad{max-width:1180px;margin:0 auto;padding-inline:20px}
+
+.shapka{position:sticky;top:0;z-index:2;background:var(--fon);border-bottom:1px solid var(--liniya)}
+.shapka .ryad{display:flex;align-items:center;gap:28px;height:56px}
+.imya{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:600;color:inherit;text-decoration:none}
+.imya svg{width:28px;height:28px;flex:none}
+nav{display:flex;gap:4px}
+nav a{color:var(--tiho);text-decoration:none;padding:10px;font-weight:500}
+nav a:hover{color:var(--sin)}
+
+main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:12px;padding-block:16px 40px}
+.blok{background:var(--blok);border:1px solid var(--liniya);border-radius:14px}
+.shapka-bloka{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px 10px}
+.shapka-bloka span{color:var(--tiho);font-weight:400}
+
+.filtr{display:flex;gap:4px}
+.filtr button{font:inherit;font-size:14px;color:var(--tiho);background:none;border:0;border-radius:8px;padding:5px 10px;cursor:pointer}
+.filtr button[aria-pressed=true]{background:var(--ton);color:var(--sin);font-weight:500}
+
+.kolonki,.stroka{display:grid;grid-template-columns:38px minmax(0,1fr) 62px 62px;column-gap:12px}
+.kolonki{padding:0 18px 6px;color:var(--tiho);font-size:13px;line-height:1.25;align-items:end}
+.kolonki span:nth-child(1){grid-column:1/3}
+.kolonki span+span,.stroka .ch{text-align:right}
+.stroka{align-items:center;padding:12px 18px;border-top:1px solid var(--liniya);color:inherit;text-decoration:none}
+.stroka:hover{background:#f7fbff}
+.stroka[aria-current=true]{background:var(--ton)}
+.spisok a:last-child{border-radius:0 0 13px 13px}
+.ieroglif{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--ton);color:var(--sin);font:500 19px/1 "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif}
+.stroka[aria-current=true] .ieroglif{background:#fff}
+.stroka b{display:block;font-size:16px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.stroka small{display:block;font-size:13px;line-height:1.35;color:var(--tiho)}
+.stroka .ch{font-weight:600}
+.net{color:var(--tiho);font-weight:400}
+
+.btc{color:#b45f06;font-weight:600}
+.vse{display:block;width:100%;font:inherit;font-weight:500;color:var(--sin);background:none;border:0;border-top:1px solid var(--liniya);padding:12px;cursor:pointer}
+.vse:hover{text-decoration:underline;text-underline-offset:3px}
+.legenda{padding:10px 18px 12px;border-top:1px solid var(--liniya);font-size:13px;color:var(--tiho)}
+.legenda.vnizu{margin-top:13px;padding:11px 0 0}
+
+#kartochka{background:#f3f8fe}
+#kartochka .cifra,#kartochka .ocenka{background:#fff}
+.kartochka{padding:18px 20px 16px}
+.kartochka+.kartochka{border-top:1px solid var(--liniya)}
+.js .kartochka{display:none;border:0}
+.js .kartochka.vidna{display:block}
+.verh{display:flex;gap:14px;align-items:center}
+.verh .ieroglif{width:46px;height:46px;font-size:23px;border-radius:12px}
+.verh h2{font-size:21px;overflow-wrap:anywhere}
+.verh p{color:var(--tiho);font-size:14px}
+.ocenka{margin-left:auto;flex:none;background:var(--ton);border-radius:10px;padding:7px 12px;font-weight:600;white-space:nowrap}
+.cifry{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:16px 0}
+.cifra{border:1px solid var(--liniya);border-radius:12px;padding:11px 14px 12px}
+.cifra h3{font-size:14px;font-weight:500;color:var(--tiho)}
+.cifra dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
+.cifra dt{font-size:13px;color:var(--tiho)}
+.cifra dd{font-size:24px;font-weight:600;line-height:1.25}
+.cifra dd.net{font-size:16px;line-height:30px;font-weight:400}
+.dovody{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding-top:2px}
+.dovody h3{font-size:15px;font-weight:600;margin-bottom:5px}
+.dovody ul{list-style:none}
+.dovody li{position:relative;padding-left:18px;margin-bottom:6px;line-height:1.42}
+.dovody li::before{content:"+";position:absolute;left:0;color:var(--plus);font-weight:600}
+.dovody .protiv li::before{content:"−";color:var(--minus)}
+.usloviya{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 16px;margin-top:12px;padding-top:13px;border-top:1px solid var(--liniya);font-size:14px}
+.usloviya dt{color:var(--tiho)}
+details{margin-top:13px;padding-top:11px;border-top:1px solid var(--liniya);font-size:13px;color:var(--tiho)}
+summary{cursor:pointer;width:fit-content;padding-block:3px}
+summary:hover{color:var(--sin)}
+details p{margin-top:7px;max-width:68ch}
+code{font:12px/1.5 Consolas,"SF Mono",monospace;overflow-wrap:anywhere}
+.k-spisku{display:none}
+
+.itogi{grid-column:1/-1}
+.gruppa{padding:13px 18px 16px;border-top:1px solid var(--liniya)}
+.gruppa>*{max-width:584px}
+.gruppa:not(:nth-child(3n+1)){border-left:1px solid var(--liniya)}
+.gruppa:nth-child(n+4){border-top:1px solid var(--liniya)}
+.gruppa h3{font-size:15px;font-weight:600}
+.srednee{display:flex;gap:18px;margin:2px 0 8px;font-size:14px;color:var(--tiho)}
+.srednee b{font-weight:600;color:var(--chernila)}
+.srednee b.p,.polosa.p b{color:var(--plus)}.srednee b.m,.polosa.m b{color:var(--minus)}
+.fakt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) 60px;gap:10px;align-items:center;padding:3px 0;color:inherit;text-decoration:none;font-size:14px}
+.fakt:hover .kto{color:var(--sin)}
+.kto{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kto small{display:block;font-size:12px;line-height:1.2;color:var(--tiho)}
+.polosa{position:relative;height:26px}
+.polosa i{position:absolute;inset:0 auto 0 0;border-radius:5px;background:var(--plus-fon);min-width:3px}
+.polosa.m i{background:var(--minus-fon)}
+.polosa b{position:relative;display:block;padding-left:7px;line-height:26px;font-weight:600}
+.fakt .pr{text-align:right;color:var(--tiho)}
+.golova{color:var(--tiho);font-size:13px}
+.golova span:last-child{text-align:right}
+.zhdem{font-size:14px;color:var(--tiho);margin-top:6px}
+
+[hidden]{display:none!important}
+@media(max-width:900px){
+ main{grid-template-columns:minmax(0,1fr)}
+ .gruppy{grid-template-columns:minmax(0,1fr)}
+ .gruppa:nth-child(n){border-left:0}.gruppa+.gruppa{border-top:1px solid var(--liniya)}
+ .js .k-spisku{display:inline-block;margin-bottom:12px;font-size:14px;padding-block:4px}
+}
+@media(max-width:560px){
+ .ryad{padding-inline:12px}
+ .shapka .ryad{gap:8px;justify-content:space-between}
+ nav{gap:0}nav a{padding:10px 7px;font-size:14px}
+ .shapka-bloka{flex-wrap:wrap;padding-inline:14px}
+ .kolonki,.stroka{padding-inline:14px;column-gap:10px;grid-template-columns:38px minmax(0,1fr) 56px 56px}
+ .kartochka{padding:14px}.gruppa{padding-inline:14px}
+ .verh{flex-wrap:wrap}.verh>div{flex:1 1 180px}.ocenka{margin-left:60px}
+ .cifry{grid-template-columns:minmax(0,1fr)}
+ .dovody{grid-template-columns:minmax(0,1fr);gap:10px}
+ .usloviya{grid-template-columns:minmax(0,1fr);gap:0}.usloviya dd{margin-bottom:7px}
+}
+@media(min-width:901px) and (min-height:720px){ #kartochka{position:sticky;top:68px} }
+
+:root{--fon:#fff;--ton:#eef4fd;--liniya:#dde1e7;--chernila:#0f1419;--tiho:#5b6470}
+main.ryad,.shapka .ryad{max-width:1120px}
+.stroka:hover{background:#f9fafb}
+</style>
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+
+
+
+
+
+
+<header class="shapka"><div class="ryad">
+  <a class="imya" href="#ozhidayutsya">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="gz" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#141a33"/><stop offset="1" stop-color="#070a16"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#gz)"/><rect x="6" y="20.5" width="4.6" height="5.50" rx="1.5" fill="#5aa9ff"/><rect x="13.2" y="16" width="4.6" height="10.00" rx="1.5" fill="#9a7bff"/><rect x="20.4" y="14.4" width="4.6" height="11.60" rx="1.5" fill="#ff7ab8"/><path d="M22.70 2.90L23.76 6.84L27.70 7.90L23.76 8.96L22.70 12.90L21.64 8.96L17.70 7.90L21.64 6.84Z" fill="#ffd36b" stroke="#ffd36b" stroke-width=".9" stroke-linejoin="round"/></svg>
+    <h1 style="font:inherit">Ipo.Astrology</h1></a>
+  <nav aria-label="Разделы"><a href="#ozhidayutsya">Ожидаются</a><a href="#rezultaty">Результаты</a></nav>
+</div></header>
+
+<main class="ryad">
+<section class="blok" id="ozhidayutsya">
+  <div class="shapka-bloka"><h2>Ожидаются <span>7</span></h2>
+  
+  </div>
+  <div class="kolonki"><span>Прогноз к цене IPO</span><span>Первый день</span><span>Через 12&nbsp;мес.</span></div>
+  <div class="spisok">
+  
+  <a class="stroka" href="#xinjuhong" data-r="Китай">
+    <span class="ieroglif" aria-hidden="true">鑫</span>
+    <span><b>Xinjuhong</b><small>🟡 69 · Pre-IPO_Китай, 2.32 · <span class="btc" title="Закреплена в Bitcoin">₿</span></small><small>В конце декабря 2026 или в начале января 2027</small></span>
+    <span class="ch">+347%</span><span class="ch">+286%</span>
+  </a>
+  
+  <a class="stroka" href="#yulong-technology" data-r="Китай">
+    <span class="ieroglif" aria-hidden="true">宇</span>
+    <span><b>Yulong Technology</b><small>🟡 37 · Pre-IPO_Китай, 2.32 · <span class="btc" title="Закреплена в Bitcoin">₿</span></small><small>В начале января 2027</small></span>
+    <span class="ch">+277%</span><span class="ch">+230%</span>
+  </a>
+  
+  <a class="stroka" href="#cva-innovation" data-r="Гонконг">
+    <span class="ieroglif" aria-hidden="true">曦</span>
+    <span><b>CVA Innovation</b><small>🟡 26 · IPO_Гонконг, 2.32 · <span class="btc" title="Закреплена в Bitcoin">₿</span></small><small>30.12.2026</small></span>
+    <span class="ch">+16%</span><span class="ch"><span class="net">–</span></span>
+  </a>
+  
+  <a class="stroka" href="#youibot" data-r="Гонконг">
+    <span class="ieroglif" aria-hidden="true">优</span>
+    <span><b>Youibot Robotics</b><small>🟡 27 · IPO_Гонконг, 2.32 · <span class="btc" title="Закреплена в Bitcoin">₿</span></small><small>30.12.2026</small></span>
+    <span class="ch">+17%</span><span class="ch"><span class="net">–</span></span>
+  </a>
+  
+  <a class="stroka" href="#prm-technology" data-r="Гонконг">
+    <span class="ieroglif" aria-hidden="true">精</span>
+    <span><b>PRM Technology</b><small>🔴 −2 · IPO_Гонконг, 2.32 · <span class="btc" title="Закреплена в Bitcoin">₿</span></small><small>30.12.2026</small></span>
+    <span class="ch">−2%</span><span class="ch"><span class="net">–</span></span>
+  </a>
+  
+  <a class="stroka" href="#xtx-technology" data-r="Гонконг">
+    <span class="ieroglif" aria-hidden="true">芯</span>
+    <span><b>XTX Technology</b><small>🟢 41 · IPO_Гонконг, 2.32 · <span class="btc" title="Закреплена в Bitcoin">₿</span></small><small>30.12.2026</small></span>
+    <span class="ch">+32%</span><span class="ch"><span class="net">–</span></span>
+  </a>
+  
+  <a class="stroka" href="#shandong-future-robot" data-r="Китай">
+    <span class="ieroglif" aria-hidden="true">山</span>
+    <span><b>Shandong Future Robot</b><small>💎 92 · Pre-IPO_Китай, 2.30 · <span class="btc" title="Закреплена в Bitcoin">₿</span></small><small>В августе 2027</small></span>
+    <span class="ch">+600%</span><span class="ch">+440%</span>
+  </a>
+  
+  </div>
+  
+</section>
+
+
+<div class="mesto">
+<section class="blok" id="kartochka" aria-label="Карточка проекта">
+
+<article class="kartochka" id="xinjuhong">
+  <a class="k-spisku" href="#ozhidayutsya">← К списку</a>
+  <div class="verh"><span class="ieroglif" aria-hidden="true">鑫</span>
+    <div><h2>Xinjuhong</h2><p>鑫巨宏 · 920316 · Pre-IPO_Китай, Пекин</p></div>
+    <span class="ocenka">🟡 69 баллов</span></div>
+  <div class="cifry">
+  
+    <div class="cifra"><h3>Первый день</h3><dl><div><dt>Прогноз</dt><dd>+347%</dd></div><div><dt>Факт</dt><dd class="net">ждём</dd></div></dl></div>
+  
+    <div class="cifra"><h3>Через 12 месяцев</h3><dl><div><dt>Прогноз</dt><dd>+286%</dd></div><div><dt>Факт</dt><dd class="net">ждём</dd></div></dl></div>
+  
+  </div>
+  <div class="dovody">
+    <div><h3>За</h3><ul><li>Цена IPO – 9,5 прибыли за последние 12 месяцев, у похожих компаний от 54</li><li>Прибыль за 9 месяцев 2026 года +399%, выручка +276%</li><li>Два главных покупателя, Innolight и Eoptolink, сами вложились в IPO</li><li>Около 29% мирового рынка оснований для быстрых оптических модулей ИИ-центров</li></ul></div>
+    <div class="protiv"><h3>Против</h3><ul><li>Пекинская биржа сейчас слабая, поэтому прогноз снижен на 30%</li><li>Акции производителей оптики для ИИ с конца ноября упали примерно на 30%</li><li>Два покупателя дают 66% выручки</li><li>Прибыль за 9 месяцев ¥498 млн, но деньгами она ещё не пришла, покупатели должны ¥1,17 млрд</li></ul></div>
+  </div>
+  <dl class="usloviya"><dt>Листинг</dt><dd>Ожидается в конце декабря 2026 или в начале января 2027</dd><dt>Считаем</dt><dd>Закрытие первого дня торгов и цена через 12 месяцев к цене IPO ¥74,35.</dd><dt>Оценщик</dt><dd>Pre-IPO_Китай, 2.32, оценка от 24.12.2026</dd></dl>
+  
+  <details><summary>Запись № 13 от 25.12.2026 · подтверждена в Bitcoin</summary>
+    
+    <p>Текст не менялся с этого дня: изменится одна цифра – отпечаток не совпадёт. Для проверки загрузите на <a href="https://opentimestamps.org" rel="noopener">opentimestamps.org</a> сначала доказательство, затем текст.</p>
+    <p><a href="zapisi/0013-xinjuhong.md" download>Скачать текст</a> · <a href="zapisi/0013-xinjuhong.md.ots" download>Скачать доказательство</a></p>
+    <p>Блок 981474, отпечаток <code>6d0c29d65b820b25fcb94092a552a372ec659bb996ca7331151eeb723585fc5e</code></p>
+    <p>Запись сделана до открытия канала: доказаны дата и текст, но не то, что прогноз был единственным.</p>
+  </details>
+</article>
+
+<article class="kartochka" id="yulong-technology">
+  <a class="k-spisku" href="#ozhidayutsya">← К списку</a>
+  <div class="verh"><span class="ieroglif" aria-hidden="true">宇</span>
+    <div><h2>Yulong Technology</h2><p>宇隆科技 · 301698 · Pre-IPO_Китай, ChiNext</p></div>
+    <span class="ocenka">🟡 37 баллов</span></div>
+  <div class="cifry">
+  
+    <div class="cifra"><h3>Первый день</h3><dl><div><dt>Прогноз</dt><dd>+277%</dd></div><div><dt>Факт</dt><dd class="net">ждём</dd></div></dl></div>
+  
+    <div class="cifra"><h3>Через 12 месяцев</h3><dl><div><dt>Прогноз</dt><dd>+230%</dd></div><div><dt>Факт</dt><dd class="net">ждём</dd></div></dl></div>
+  
+  </div>
+  <div class="dovody">
+    <div><h3>За</h3><ul><li>По прибыли в 1,9 раза дешевле своей отрасли</li><li>Главные покупатели BOE и HKC сами вложили в IPO ¥75 млн</li><li>Первое место в Китае по платам управления экранами, около 14% рынка</li><li>Среди акционеров фонд Legend Capital</li></ul></div>
+    <div class="protiv"><h3>Против</h3><ul><li>BOE даёт больше половины выручки, пять покупателей – 95%</li><li>Прибыль за 9 месяцев 2026 года выросла всего на 3,5%, а в третьем квартале упала примерно на 8%</li><li>В 2023 году компания уже отзывала заявку на IPO из-за спада</li></ul></div>
+  </div>
+  <dl class="usloviya"><dt>Листинг</dt><dd>Ожидается в начале января 2027</dd><dt>Считаем</dt><dd>Закрытие первого дня торгов и цена через 12 месяцев к цене IPO ¥7,23.</dd><dt>Оценщик</dt><dd>Pre-IPO_Китай, 2.32, оценка от 24.12.2026</dd></dl>
+  
+  <details><summary>Запись № 14 от 25.12.2026 · подтверждена в Bitcoin</summary>
+    
+    <p>Текст не менялся с этого дня: изменится одна цифра – отпечаток не совпадёт. Для проверки загрузите на <a href="https://opentimestamps.org" rel="noopener">opentimestamps.org</a> сначала доказательство, затем текст.</p>
+    <p><a href="zapisi/0014-yulong-technology.md" download>Скачать текст</a> · <a href="zapisi/0014-yulong-technology.md.ots" download>Скачать доказательство</a></p>
+    <p>Блок 981474, отпечаток <code>70debc16b36a24b8076c0d838b4fd4abc1a7a04af81ace72ee338f2c67586ad2</code></p>
+    <p>Запись сделана до открытия канала: доказаны дата и текст, но не то, что прогноз был единственным.</p>
+  </details>
+</article>
+
+<article class="kartochka" id="cva-innovation">
+  <a class="k-spisku" href="#ozhidayutsya">← К списку</a>
+  <div class="verh"><span class="ieroglif" aria-hidden="true">曦</span>
+    <div><h2>CVA Innovation</h2><p>曦华科技 · 6155.HK · IPO_Гонконг</p></div>
+    <span class="ocenka">🟡 26 баллов</span></div>
+  <div class="cifry">
+  
+    <div class="cifra"><h3>Первый день</h3><dl><div><dt>Прогноз</dt><dd>+16%</dd></div><div><dt>Факт</dt><dd class="net">ждём</dd></div></dl></div>
+  
+  </div>
+  <div class="dovody">
+    <div><h3>За</h3><ul><li>Займы инвесторов на покупку к 23.12 в 1 489 раз больше розничной части, итог подписки около ×7 000</li><li>Первое место в мире по числу проданных чипов обработки изображения для экранов, 20,5%</li><li>Выручка 2025 года +42%</li></ul></div>
+    <div class="protiv"><h3>Против</h3><ul><li>Рынок Гонконга падает, поэтому баллы за спрос по методике снижены на 40%</li><li>Убыток ¥94,5 млн за 2025 год</li><li>По выручке на 27% дороже похожих компаний</li><li>Компания сама ждёт в 2026 году падения выручки главного продукта и маржи</li></ul></div>
+  </div>
+  <dl class="usloviya"><dt>Листинг</dt><dd>30.12.2026</dd><dt>Считаем</dt><dd>Закрытие первого дня торгов к цене IPO.</dd><dt>Оценщик</dt><dd>IPO_Гонконг, 2.32, оценка от 23.12.2026</dd></dl>
+  
+  <details><summary>Запись № 9 от 25.12.2026 · подтверждена в Bitcoin</summary>
+    
+    <p>Текст не менялся с этого дня: изменится одна цифра – отпечаток не совпадёт. Для проверки загрузите на <a href="https://opentimestamps.org" rel="noopener">opentimestamps.org</a> сначала доказательство, затем текст.</p>
+    <p><a href="zapisi/0009-cva-innovation.md" download>Скачать текст</a> · <a href="zapisi/0009-cva-innovation.md.ots" download>Скачать доказательство</a></p>
+    <p>Блок 981474, отпечаток <code>1b8f77038699a14d00e989344b2545af8861e1244590fdc511147eea48d7dc1f</code></p>
+    <p>Запись сделана до открытия канала: доказаны дата и текст, но не то, что прогноз был единственным.</p>
+  </details>
+</article>
+
+<article class="kartochka" id="youibot">
+  <a class="k-spisku" href="#ozhidayutsya">← К списку</a>
+  <div class="verh"><span class="ieroglif" aria-hidden="true">优</span>
+    <div><h2>Youibot Robotics</h2><p>优艾智合 · 3671.HK · IPO_Гонконг</p></div>
+    <span class="ocenka">🟡 27 баллов</span></div>
+  <div class="cifry">
+  
+    <div class="cifra"><h3>Первый день</h3><dl><div><dt>Прогноз</dt><dd>+17%</dd></div><div><dt>Факт</dt><dd class="net">ждём</dd></div></dl></div>
+  
+  </div>
+  <div class="dovody">
+    <div><h3>За</h3><ul><li>Займы инвесторов на покупку к 23.12 в 124 раза больше розничной части, итог подписки около ×580</li><li>По выручке на 41% дешевле гонконгских аналогов на их IPO</li><li>Первое место в мире по промышленным мобильным роботам-манипуляторам, 6,4%</li><li>Выручка 2025 года +33%</li></ul></div>
+    <div class="protiv"><h3>Против</h3><ul><li>Рынок Гонконга падает, поэтому баллы за спрос по методике снижены на 40%</li><li>Убыток ¥384 млн за 2025 год, без переоценки обязательств перед инвесторами – ¥106 млн</li><li>Якорный инвестор взял в 3,9 раза больше розничной части</li></ul></div>
+  </div>
+  <dl class="usloviya"><dt>Листинг</dt><dd>30.12.2026</dd><dt>Считаем</dt><dd>Закрытие первого дня торгов к цене IPO.</dd><dt>Оценщик</dt><dd>IPO_Гонконг, 2.32, оценка от 23.12.2026</dd></dl>
+  
+  <details><summary>Запись № 10 от 25.12.2026 · подтверждена в Bitcoin</summary>
+    
+    <p>Текст не менялся с этого дня: изменится одна цифра – отпечаток не совпадёт. Для проверки загрузите на <a href="https://opentimestamps.org" rel="noopener">opentimestamps.org</a> сначала доказательство, затем текст.</p>
+    <p><a href="zapisi/0010-youibot.md" download>Скачать текст</a> · <a href="zapisi/0010-youibot.md.ots" download>Скачать доказательство</a></p>
+    <p>Блок 981474, отпечаток <code>d10458b9b2ae6b6408eedfd435322d1f898dd3c8323c068dff3360e734834fe8</code></p>
+    <p>Запись сделана до открытия канала: доказаны дата и текст, но не то, что прогноз был единственным.</p>
+  </details>
+</article>
+
+<article class="kartochka" id="prm-technology">
+  <a class="k-spisku" href="#ozhidayutsya">← К списку</a>
+  <div class="verh"><span class="ieroglif" aria-hidden="true">精</span>
+    <div><h2>PRM Technology</h2><p>精实测控 · 3257.HK · IPO_Гонконг</p></div>
+    <span class="ocenka">🔴 −2 балла</span></div>
+  <div class="cifry">
+  
+    <div class="cifra"><h3>Первый день</h3><dl><div><dt>Прогноз</dt><dd>−2%</dd></div><div><dt>Факт</dt><dd class="net">ждём</dd></div></dl></div>
+  
+  </div>
+  <div class="dovody">
+    <div><h3>За</h3><ul><li>По выручке на 48% дешевле гонконгских аналогов на их IPO</li><li>Выручка 2025 года +21,5%, прибыль ¥83 млн</li></ul></div>
+    <div class="protiv"><h3>Против</h3><ul><li>Слабый спрос: займы инвесторов на покупку к 23.12 в 8,7 раза больше розничной части, итог подписки около ×40</li><li>Рынок Гонконга падает, поэтому баллы за спрос по методике снижены на 40%</li><li>44% выручки – один мировой бренд электроники и его подрядчики</li><li>За первое полугодие 2026 убыток ¥74 млн</li></ul></div>
+  </div>
+  <dl class="usloviya"><dt>Листинг</dt><dd>30.12.2026</dd><dt>Считаем</dt><dd>Закрытие первого дня торгов к цене IPO.</dd><dt>Оценщик</dt><dd>IPO_Гонконг, 2.32, оценка от 23.12.2026</dd></dl>
+  
+  <details><summary>Запись № 11 от 25.12.2026 · подтверждена в Bitcoin</summary>
+    
+    <p>Текст не менялся с этого дня: изменится одна цифра – отпечаток не совпадёт. Для проверки загрузите на <a href="https://opentimestamps.org" rel="noopener">opentimestamps.org</a> сначала доказательство, затем текст.</p>
+    <p><a href="zapisi/0011-prm-technology.md" download>Скачать текст</a> · <a href="zapisi/0011-prm-technology.md.ots" download>Скачать доказательство</a></p>
+    <p>Блок 981474, отпечаток <code>6d5f18c60923357d3fee56def2ed352d89ef5a6466c843d7af816c1f717c14be</code></p>
+    <p>Запись сделана до открытия канала: доказаны дата и текст, но не то, что прогноз был единственным.</p>
+  </details>
+</article>
+
+<article class="kartochka" id="xtx-technology">
+  <a class="k-spisku" href="#ozhidayutsya">← К списку</a>
+  <div class="verh"><span class="ieroglif" aria-hidden="true">芯</span>
+    <div><h2>XTX Technology</h2><p>芯天下 · 6678.HK · IPO_Гонконг</p></div>
+    <span class="ocenka">🟢 41 балл</span></div>
+  <div class="cifry">
+  
+    <div class="cifra"><h3>Первый день</h3><dl><div><dt>Прогноз</dt><dd>+32%</dd></div><div><dt>Факт</dt><dd class="net">ждём</dd></div></dl></div>
+  
+  </div>
+  <div class="dovody">
+    <div><h3>За</h3><ul><li>Чипы памяти – сильная отрасль</li><li>Выручка первого полугодия 2026 +112%, прибыль ¥198 млн</li><li>По выручке на 14% дешевле похожих разработчиков памяти</li></ul></div>
+    <div class="protiv"><h3>Против</h3><ul><li>Рынок Гонконга падает, поэтому баллы за спрос по методике снижены на 40%</li><li>Прибыль держится на высоких ценах памяти, за весь 2025 год – ¥16 млн</li><li>Займы инвесторов на покупку к 23.12 в 25 раз больше розничной части, итог подписки около ×120</li></ul></div>
+  </div>
+  <dl class="usloviya"><dt>Листинг</dt><dd>30.12.2026</dd><dt>Считаем</dt><dd>Закрытие первого дня торгов к цене IPO.</dd><dt>Оценщик</dt><dd>IPO_Гонконг, 2.32, оценка от 23.12.2026</dd></dl>
+  
+  <details><summary>Запись № 12 от 25.12.2026 · подтверждена в Bitcoin</summary>
+    
+    <p>Текст не менялся с этого дня: изменится одна цифра – отпечаток не совпадёт. Для проверки загрузите на <a href="https://opentimestamps.org" rel="noopener">opentimestamps.org</a> сначала доказательство, затем текст.</p>
+    <p><a href="zapisi/0012-xtx-technology.md" download>Скачать текст</a> · <a href="zapisi/0012-xtx-technology.md.ots" download>Скачать доказательство</a></p>
+    <p>Блок 981474, отпечаток <code>b70495a051b41a49fa5b63d9ae691cd4be384e40013e1e3e9c97d1655969a34e</code></p>
+    <p>Запись сделана до открытия канала: доказаны дата и текст, но не то, что прогноз был единственным.</p>
+  </details>
+</article>
+
+<article class="kartochka" id="shandong-future-robot">
+  <a class="k-spisku" href="#ozhidayutsya">← К списку</a>
+  <div class="verh"><span class="ieroglif" aria-hidden="true">山</span>
+    <div><h2>Shandong Future Robot</h2><p>山东未来机器人 · заявки нет · Pre-IPO_Китай, STAR</p></div>
+    <span class="ocenka">💎 92 балла</span></div>
+  <div class="cifry">
+  
+    <div class="cifra"><h3>Первый день</h3><dl><div><dt>Прогноз</dt><dd>+600%</dd></div><div><dt>Факт</dt><dd class="net">ждём</dd></div></dl></div>
+  
+    <div class="cifra"><h3>Через 12 месяцев</h3><dl><div><dt>Прогноз</dt><dd>+440%</dd></div><div><dt>Факт</dt><dd class="net">ждём</dd></div></dl></div>
+  
+  </div>
+  <div class="dovody">
+    <div><h3>За</h3><ul><li>Подводные рабочие роботы для глубин до 6 000 м</li><li>Среди акционеров CNPC Kunlun, China Mobile и SINOMACH</li><li>Дешевле единственного аналога по прибыли в 4,8 раза</li></ul></div>
+    <div class="protiv"><h3>Против</h3><ul><li>Заявка на IPO ещё не подана</li><li>По данным прессы, в 2025 году выручка упала на 46%, прибыль на 81%</li></ul></div>
+  </div>
+  <dl class="usloviya"><dt>Листинг</dt><dd>Ожидается в августе 2027</dd><dt>Считаем</dt><dd>Цена через 12 месяцев после листинга к цене IPO. Отдельно: закрытие первого дня.</dd><dt>Оценщик</dt><dd>Pre-IPO_Китай, 2.30, оценка от 18.12.2026</dd></dl>
+  
+  <details><summary>Запись № 6 от 25.12.2026 · подтверждена в Bitcoin</summary>
+    
+    <p>Текст не менялся с этого дня: изменится одна цифра – отпечаток не совпадёт. Для проверки загрузите на <a href="https://opentimestamps.org" rel="noopener">opentimestamps.org</a> сначала доказательство, затем текст.</p>
+    <p><a href="zapisi/0006-shandong-future-robot.md" download>Скачать текст</a> · <a href="zapisi/0006-shandong-future-robot.md.ots" download>Скачать доказательство</a></p>
+    <p>Блок 981474, отпечаток <code>32cda72be320d2f70cbe5532feef9e8a7086d3d0bce6977483fcc988468d0c36</code></p>
+    <p>Запись сделана до открытия канала: доказаны дата и текст, но не то, что прогноз был единственным.</p>
+  </details>
+</article>
+
+<article class="kartochka" id="alkaidsemi">
+  <a class="k-spisku" href="#ozhidayutsya">← К списку</a>
+  <div class="verh"><span class="ieroglif" aria-hidden="true">瑶</span>
+    <div><h2>Alkaidsemi</h2><p>瑶芯微 · 9875.HK · IPO_Гонконг</p></div>
+    <span class="ocenka">🟢 60 баллов</span></div>
+  <div class="cifry">
+  
+    <div class="cifra"><h3>Первый день</h3><dl><div><dt>Прогноз</dt><dd>+65%</dd></div><div><dt>Факт</dt><dd style="color:var(--plus)">+94%</dd></div></dl></div>
+  
+  </div>
+  <div class="dovody">
+    <div><h3>За</h3><ul><li>Займы инвесторов на покупку к 23.12 в 2 135 раз больше розничной части</li><li>По выручке в 2,8 раза дешевле гонконгских аналогов на их IPO</li><li>Силовые чипы для электромобилей и питания ИИ-центров, выручка 2025 года +41%</li></ul></div>
+    <div class="protiv"><h3>Против</h3><ul><li>Рынок Гонконга падает, поэтому баллы за спрос по методике снижены на 40%</li><li>Убыток ¥207 млн и валовая маржа 2,6% за 2025 год</li><li>93% закупок у одного поставщика, UNT, его дочерняя компания – крупнейший покупатель</li></ul></div>
+  </div>
+  <dl class="usloviya"><dt>Листинг</dt><dd>29.12.2026</dd><dt>Считаем</dt><dd>Закрытие первого дня торгов к цене IPO.</dd><dt>Оценщик</dt><dd>IPO_Гонконг, 2.32, оценка от 23.12.2026</dd></dl>
+  
+  <details><summary>Запись № 7 от 25.12.2026 · подтверждена в Bitcoin</summary>
+    
+    <p>Текст не менялся с этого дня: изменится одна цифра – отпечаток не совпадёт. Для проверки загрузите на <a href="https://opentimestamps.org" rel="noopener">opentimestamps.org</a> сначала доказательство, затем текст.</p>
+    <p><a href="zapisi/0007-alkaidsemi.md" download>Скачать текст</a> · <a href="zapisi/0007-alkaidsemi.md.ots" download>Скачать доказательство</a></p>
+    <p>Блок 981474, отпечаток <code>ca67b76b7dd978ab46e29c8f3c0fc9ae45a1f7cd5b09853602e323a8184de8bc</code></p>
+    <p>Запись сделана до открытия канала: доказаны дата и текст, но не то, что прогноз был единственным.</p>
+  </details>
+</article>
+
+<article class="kartochka" id="kunlun">
+  <a class="k-spisku" href="#ozhidayutsya">← К списку</a>
+  <div class="verh"><span class="ieroglif" aria-hidden="true">昆</span>
+    <div><h2>Kunlun New Energy Materials</h2><p>昆仑新材 · 3917.HK · IPO_Гонконг</p></div>
+    <span class="ocenka">🟡 13 баллов</span></div>
+  <div class="cifry">
+  
+    <div class="cifra"><h3>Первый день</h3><dl><div><dt>Прогноз</dt><dd>+8%</dd></div><div><dt>Факт</dt><dd style="color:var(--minus)">−16%</dd></div></dl></div>
+  
+  </div>
+  <div class="dovody">
+    <div><h3>За</h3><ul><li>Займы инвесторов на покупку к 23.12 в 769 раз больше розничной части</li><li>4-е место в мире по электролитам для батарей</li><li>Выручка 2025 года +71%, за первое полугодие 2026 прибыль ¥148 млн</li></ul></div>
+    <div class="protiv"><h3>Против</h3><ul><li>Рынок Гонконга падает, поэтому баллы за спрос по методике снижены на 40%</li><li>Один покупатель даёт около половины выручки</li><li>Цена электролита идёт за ценой сырья, в 2024 году компания ушла в убыток</li></ul></div>
+  </div>
+  <dl class="usloviya"><dt>Листинг</dt><dd>29.12.2026</dd><dt>Считаем</dt><dd>Закрытие первого дня торгов к цене IPO.</dd><dt>Оценщик</dt><dd>IPO_Гонконг, 2.32, оценка от 23.12.2026</dd></dl>
+  
+  <details><summary>Запись № 8 от 25.12.2026 · подтверждена в Bitcoin</summary>
+    
+    <p>Текст не менялся с этого дня: изменится одна цифра – отпечаток не совпадёт. Для проверки загрузите на <a href="https://opentimestamps.org" rel="noopener">opentimestamps.org</a> сначала доказательство, затем текст.</p>
+    <p><a href="zapisi/0008-kunlun.md" download>Скачать текст</a> · <a href="zapisi/0008-kunlun.md.ots" download>Скачать доказательство</a></p>
+    <p>Блок 981474, отпечаток <code>15abea56daa951f2a0a5d07f1b53c3b1a15bdeaea6dc5c672d583a1a2f88a6b1</code></p>
+    <p>Запись сделана до открытия канала: доказаны дата и текст, но не то, что прогноз был единственным.</p>
+  </details>
+</article>
+
+<article class="kartochka" id="xphor">
+  <a class="k-spisku" href="#ozhidayutsya">← К списку</a>
+  <div class="verh"><span class="ieroglif" aria-hidden="true">羲</span>
+    <div><h2>Xphor</h2><p>羲禾科技 · 688815 · Pre-IPO_Китай, STAR</p></div>
+    <span class="ocenka">💎 85 баллов</span></div>
+  <div class="cifry">
+  
+    <div class="cifra"><h3>Первый день</h3><dl><div><dt>Прогноз</dt><dd>+598%</dd></div><div><dt>Факт</dt><dd style="color:var(--plus)">+197%</dd></div></dl></div>
+  
+    <div class="cifra"><h3>Через 12 месяцев</h3><dl><div><dt>Прогноз</dt><dd>+512%</dd></div><div><dt>Факт</dt><dd class="net">ждём</dd></div></dl></div>
+  
+  </div>
+  <div class="dovody">
+    <div><h3>За</h3><ul><li>Цена IPO более чем в 3 раза дешевле аналогов по прибыли</li><li>Среди акционеров SMIC Capital</li><li>Покупатель Eoptolink вложился в IPO</li></ul></div>
+    <div class="protiv"><h3>Против</h3><ul><li>Один покупатель дал больше половины выручки</li><li>Валовая маржа упала с 81% в 2023 году до 59%</li></ul></div>
+  </div>
+  <dl class="usloviya"><dt>Листинг</dt><dd>25.12.2026</dd><dt>Считаем</dt><dd>Цена через 12 месяцев после листинга к цене IPO ¥88,70. Отдельно: закрытие первого дня.</dd><dt>Оценщик</dt><dd>Pre-IPO_Китай, 2.19, оценка от 15.12.2026</dd></dl>
+  
+  <details><summary>Запись № 2 от 16.12.2026 · подтверждена в Bitcoin</summary>
+    
+    <p>Текст не менялся с этого дня: изменится одна цифра – отпечаток не совпадёт. Для проверки загрузите на <a href="https://opentimestamps.org" rel="noopener">opentimestamps.org</a> сначала доказательство, затем текст.</p>
+    <p><a href="zapisi/0002-xphor.md" download>Скачать текст</a> · <a href="zapisi/0002-xphor.md.ots" download>Скачать доказательство</a></p>
+    <p>Блок 980420, отпечаток <code>ee09fb54895307dd4d162d93f3173fb0fdbe1fe7bb562782ae4d50ddd07acd20</code></p>
+    <p>Запись сделана до открытия канала: доказаны дата и текст, но не то, что прогноз был единственным.</p>
+  </details>
+</article>
+
+<article class="kartochka" id="anhui-hongyi">
+  <a class="k-spisku" href="#ozhidayutsya">← К списку</a>
+  <div class="verh"><span class="ieroglif" aria-hidden="true">泓</span>
+    <div><h2>Anhui Hongyi</h2><p>泓毅股份 · 920097 · Pre-IPO_Китай, Пекин</p></div>
+    <span class="ocenka">🔴 6 баллов</span></div>
+  <div class="cifry">
+  
+    <div class="cifra"><h3>Первый день</h3><dl><div><dt>Прогноз</dt><dd>+147%</dd></div><div><dt>Факт</dt><dd style="color:var(--plus)">+22%</dd></div></dl></div>
+  
+    <div class="cifra"><h3>Через 12 месяцев</h3><dl><div><dt>Прогноз</dt><dd>+77%</dd></div><div><dt>Факт</dt><dd class="net">ждём</dd></div></dl></div>
+  
+  </div>
+  <div class="dovody">
+    <div><h3>За</h3><ul><li>По прибыли в 2,5 раза дешевле похожих компаний</li><li>Заявок у частных инвесторов в 2249 раз больше, чем акций</li></ul></div>
+    <div class="protiv"><h3>Против</h3><ul><li>66% выручки от одного покупателя, Chery, он же второй акционер</li><li>Обычные автозапчасти, не модная отрасль</li><li>Прибыль за первое полугодие 2026 выросла всего на 2%</li></ul></div>
+  </div>
+  <dl class="usloviya"><dt>Листинг</dt><dd>18.12.2026</dd><dt>Считаем</dt><dd>Закрытие первого дня торгов и цена через 12 месяцев к цене IPO ¥13,49.</dd><dt>Оценщик</dt><dd>Pre-IPO_Китай, 2.29, оценка от 18.12.2026</dd></dl>
+  
+  <details><summary>Запись № 5 от 18.12.2026 · подтверждена в Bitcoin</summary>
+    
+    <p>Текст не менялся с этого дня: изменится одна цифра – отпечаток не совпадёт. Для проверки загрузите на <a href="https://opentimestamps.org" rel="noopener">opentimestamps.org</a> сначала доказательство, затем текст.</p>
+    <p><a href="zapisi/0005-anhui-hongyi.md" download>Скачать текст</a> · <a href="zapisi/0005-anhui-hongyi.md.ots" download>Скачать доказательство</a></p>
+    <p>Блок 980604, отпечаток <code>bb413cc68db9675005043c387e01a389493f3957fcdeece04fd284f3f4d109dd</code></p>
+    <p>Запись сделана до открытия канала: доказаны дата и текст, но не то, что прогноз был единственным.</p>
+  </details>
+</article>
+
+<article class="kartochka" id="youbang">
+  <a class="k-spisku" href="#ozhidayutsya">← К списку</a>
+  <div class="verh"><span class="ieroglif" aria-hidden="true">优</span>
+    <div><h2>Youbang</h2><p>优邦科技 · 301639 · Pre-IPO_Китай, ChiNext</p></div>
+    <span class="ocenka">🟡 30 баллов</span></div>
+  <div class="cifry">
+  
+    <div class="cifra"><h3>Первый день</h3><dl><div><dt>Прогноз</dt><dd>+257%</dd></div><div><dt>Факт</dt><dd style="color:var(--plus)">+195%</dd></div></dl></div>
+  
+    <div class="cifra"><h3>Через 12 месяцев</h3><dl><div><dt>Прогноз</dt><dd>+190%</dd></div><div><dt>Факт</dt><dd class="net">ждём</dd></div></dl></div>
+  
+  </div>
+  <div class="dovody">
+    <div><h3>За</h3><ul><li>Цена IPO в 3,5 раза дешевле аналогов по прибыли</li><li>Компания прибыльна все годы</li></ul></div>
+    <div class="protiv"><h3>Против</h3><ul><li>Рост 2026 года дали цены на олово и серебро, а не объёмы</li><li>Главный покупатель — Foxconn</li></ul></div>
+  </div>
+  <dl class="usloviya"><dt>Листинг</dt><dd>23.12.2026</dd><dt>Считаем</dt><dd>Цена через 12 месяцев после листинга к цене IPO ¥28,08. Отдельно: закрытие первого дня.</dd><dt>Оценщик</dt><dd>Pre-IPO_Китай, 2.15, оценка от 11.12.2026</dd></dl>
+  
+  <details><summary>Запись № 3 от 16.12.2026 · подтверждена в Bitcoin</summary>
+    
+    <p>Текст не менялся с этого дня: изменится одна цифра – отпечаток не совпадёт. Для проверки загрузите на <a href="https://opentimestamps.org" rel="noopener">opentimestamps.org</a> сначала доказательство, затем текст.</p>
+    <p><a href="zapisi/0003-youbang.md" download>Скачать текст</a> · <a href="zapisi/0003-youbang.md.ots" download>Скачать доказательство</a></p>
+    <p>Блок 980420, отпечаток <code>383c2064ebe6a75f6b7879b295aa9d4924cc9885a9ad4c9ec644902489c90d47</code></p>
+    <p>Запись сделана до открытия канала: доказаны дата и текст, но не то, что прогноз был единственным.</p>
+  </details>
+</article>
+
+<article class="kartochka" id="rayson">
+  <a class="k-spisku" href="#ozhidayutsya">← К списку</a>
+  <div class="verh"><span class="ieroglif" aria-hidden="true">晶</span>
+    <div><h2>Rayson HI-TECH</h2><p>晶存科技 · 6800.HK · IPO_Гонконг</p></div>
+    <span class="ocenka">🟡 30 баллов</span></div>
+  <div class="cifry">
+  
+    <div class="cifra"><h3>Первый день</h3><dl><div><dt>Прогноз</dt><dd>+12%</dd></div><div><dt>Факт</dt><dd style="color:var(--plus)">+44%</dd></div></dl></div>
+  
+  </div>
+  <div class="dovody">
+    <div><h3>За</h3><ul><li>Микросхемы памяти, выручка за первое полугодие 2026 +483%</li></ul></div>
+    <div class="protiv"><h3>Против</h3><ul><li>По выручке в 2,3 раза дороже похожих компаний</li><li>Технологические акции Гонконга падают</li></ul></div>
+  </div>
+  <dl class="usloviya"><dt>Листинг</dt><dd>18.12.2026</dd><dt>Считаем</dt><dd>Закрытие первого дня торгов к цене IPO.</dd><dt>Оценщик</dt><dd>IPO_Гонконг, 2.16, оценка от 14.12.2026</dd></dl>
+  
+  <details><summary>Запись № 1 от 16.12.2026 · подтверждена в Bitcoin</summary>
+    
+    <p>Текст не менялся с этого дня: изменится одна цифра – отпечаток не совпадёт. Для проверки загрузите на <a href="https://opentimestamps.org" rel="noopener">opentimestamps.org</a> сначала доказательство, затем текст.</p>
+    <p><a href="zapisi/0001-rayson.md" download>Скачать текст</a> · <a href="zapisi/0001-rayson.md.ots" download>Скачать доказательство</a></p>
+    <p>Блок 980420, отпечаток <code>d464f60b41e06d1c8e961dd347e370c509517de3169d9ae9ef816c049f2bc3bb</code></p>
+    <p>Запись сделана до открытия канала: доказаны дата и текст, но не то, что прогноз был единственным.</p>
+  </details>
+</article>
+
+<article class="kartochka" id="jpj">
+  <a class="k-spisku" href="#ozhidayutsya">← К списку</a>
+  <div class="verh"><span class="ieroglif" aria-hidden="true">保</span>
+    <div><h2>JPJ TCM</h2><p>保濟元和TCM · 7682.HK · IPO_Гонконг</p></div>
+    <span class="ocenka">🟡 40 баллов</span></div>
+  <div class="cifry">
+  
+    <div class="cifra"><h3>Первый день</h3><dl><div><dt>Прогноз</dt><dd>+17%</dd></div><div><dt>Факт</dt><dd style="color:var(--minus)">−6%</dd></div></dl></div>
+  
+  </div>
+  <div class="dovody">
+    <div><h3>За</h3><ul><li>Займы инвесторов на покупку в 388 раз больше розничной части за день до закрытия подписки</li><li>Маленькое размещение, HK$0,22 млрд</li><li>Лидер Гонконга по готовым лекарствам китайской медицины</li></ul></div>
+    <div class="protiv"><h3>Против</h3><ul><li>Рынок Гонконга падает</li><li>Якорные инвесторы взяли треть размещения</li><li>Прибыль за 4 месяца до июля 2026 снизилась на 16–22%</li></ul></div>
+  </div>
+  <dl class="usloviya"><dt>Листинг</dt><dd>16.12.2026</dd><dt>Считаем</dt><dd>Закрытие первого дня торгов к цене IPO.</dd><dt>Оценщик</dt><dd>IPO_Гонконг, 2.14, оценка от 10.12.2026</dd></dl>
+  
+  <details><summary>Запись № 4 от 17.12.2026 · внесена после листинга</summary>
+    <p>Оценка сделана 10.12.2026, торги начались 16.12.2026, запись внесена 17.12.2026. Bitcoin подтверждает только день записи, а не то, что прогноз сделан до торгов.</p>
+    <p>Текст не менялся с этого дня: изменится одна цифра – отпечаток не совпадёт. Для проверки загрузите на <a href="https://opentimestamps.org" rel="noopener">opentimestamps.org</a> сначала доказательство, затем текст.</p>
+    <p><a href="zapisi/0004-jpj.md" download>Скачать текст</a> · <a href="zapisi/0004-jpj.md.ots" download>Скачать доказательство</a></p>
+    <p>Блок 980550, отпечаток <code>3da73a35005ebd4cf68c07f8d40cb58de134fdc93412ddaf8f0bb474ccb1d204</code></p>
+    
+  </details>
+</article>
+
+</section>
+</div>
+
+<section class="blok itogi" id="rezultaty">
+  <div class="shapka-bloka"><h2>Результаты <span>к цене IPO</span></h2></div>
+  
+  
+  
+  <div class="gruppa">
+  
+    <div class="fakt golova"><span>Компания</span><span>Факт</span><span>Прогноз</span></div>
+    <a class="fakt" href="#alkaidsemi"><span class="kto" title="Alkaidsemi">Alkaidsemi<small>IPO_Гонконг, 2.32 · первый день · <span class="btc">₿</span></small></span><span class="polosa p"><i style="width:48%"></i><b>+94%</b></span><span class="pr">+65%</span></a><a class="fakt" href="#kunlun"><span class="kto" title="Kunlun New Energy Materials">Kunlun New Energy Materials<small>IPO_Гонконг, 2.32 · первый день · <span class="btc">₿</span></small></span><span class="polosa m"><i style="width:8%"></i><b>−16%</b></span><span class="pr">+8%</span></a><a class="fakt" href="#xphor"><span class="kto" title="Xphor">Xphor<small>Pre-IPO_Китай, 2.19 · первый день · <span class="btc">₿</span></small></span><span class="polosa p"><i style="width:100%"></i><b>+197%</b></span><span class="pr">+598%</span></a><a class="fakt" href="#anhui-hongyi"><span class="kto" title="Anhui Hongyi">Anhui Hongyi<small>Pre-IPO_Китай, 2.29 · первый день · <span class="btc">₿</span></small></span><span class="polosa p"><i style="width:11%"></i><b>+22%</b></span><span class="pr">+147%</span></a><a class="fakt" href="#youbang"><span class="kto" title="Youbang">Youbang<small>Pre-IPO_Китай, 2.15 · первый день · <span class="btc">₿</span></small></span><span class="polosa p"><i style="width:99%"></i><b>+195%</b></span><span class="pr">+257%</span></a><a class="fakt" href="#rayson"><span class="kto" title="Rayson HI-TECH">Rayson HI-TECH<small>IPO_Гонконг, 2.16 · первый день · <span class="btc">₿</span></small></span><span class="polosa p"><i style="width:22%"></i><b>+44%</b></span><span class="pr">+12%</span></a><a class="fakt" href="#jpj"><span class="kto" title="JPJ TCM">JPJ TCM<small>IPO_Гонконг, 2.14 · первый день · <span class="btc">₿</span></small></span><span class="polosa m"><i style="width:3%"></i><b>−6%</b></span><span class="pr">+17%</span></a>
+  
+  </div>
+</section>
+</main>
+
+<script>
+{
+  // Нажали на строку — справа открылась карточка. Адрес меняется, поэтому ссылку на проект можно переслать
+  const karty = [...document.querySelectorAll(".kartochka")], stroki = [...document.querySelectorAll(".stroka")];
+  const otkryt = (listat) => {
+    const id = decodeURIComponent(location.hash.slice(1)), k = karty.find(x => x.id === id);
+    if (!k && karty.some(x => x.classList.contains("vidna"))) return;
+    const vid = k || karty[0];
+    karty.forEach(x => x.classList.toggle("vidna", x === vid));
+    stroki.forEach(s => s.setAttribute("aria-current", s.hash === "#" + vid.id));
+    if (k && listat) {
+      const r = vid.getBoundingClientRect();
+      if (r.top < 60 || r.top > innerHeight * .6) vid.parentNode.scrollIntoView();
+    }
+  };
+  addEventListener("hashchange", () => otkryt(true));
+  // Браузер сам прыгает к карточке; на широком экране она и так видна, поэтому прыжок отменяем
+  document.addEventListener("click", e => {
+    const a = e.target.closest("a[href^='#']");
+    if (!a || !karty.some(k => "#" + k.id === a.hash)) return;
+    e.preventDefault(); history.pushState(null, "", a.hash); otkryt(true);
+  });
+  addEventListener("popstate", () => otkryt(false));
+  otkryt(true);
+  // Длинный список сначала короткий: ближайшие семь, остальное по кнопке. Без JavaScript видны все строки
+  const vse = document.querySelector(".vse"); let rynok = "", // Пришли по ссылке на проект из скрытой части — открываем весь список
+  korotko = !!vse && stroki.findIndex(s => s.hash === location.hash) < 7;
+  const spisok = () => {
+    const nashi = stroki.filter(s => !rynok || s.dataset.r === rynok);
+    stroki.forEach(s => s.hidden = !nashi.includes(s) || (korotko && nashi.indexOf(s) > 6));
+    if (vse) { vse.hidden = !korotko || nashi.length < 8; vse.textContent = "Показать все " + nashi.length; }
+  };
+  if (vse) vse.onclick = () => { korotko = false; spisok(); stroki.filter(s => !s.hidden)[7].focus(); };
+  document.querySelectorAll(".filtr button").forEach(b => b.onclick = () => {
+    document.querySelectorAll(".filtr button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    rynok = b.dataset.r; spisok();
+  });
+  spisok();
+}
+</script>
+</body>
+</html>
